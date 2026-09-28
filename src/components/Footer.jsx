@@ -15,7 +15,7 @@ const Footer = () => {
         <div className="row text-center text-lg-start gy-4">
 
           <div className="col-12 col-lg-3" data-aos="fade-up">
-            <h3 className="h5 fw-bold mb-3">Armonie di Erica</h3>
+            <h3 className="h5 fw-bold mb-3">Armonie di Erica Favaro</h3>
             <p className="small mb-3">Dove il benessere incontra l’armonia... e i tuoi capelli prendono vita</p>
             <div className="d-flex justify-content-center justify-content-lg-start gap-3">
               <a href="https://wa.me/3925372152" target="_blank" rel="noopener noreferrer" className="text-light fs-5" title="Contattaci su Whatsapp">
@@ -122,7 +122,7 @@ const Footer = () => {
         <hr className="border-top border-light my-4" />
 
         <div className="text-center small">
-          © {currentYear} Armonie di Erica. Tutti i diritti riservati.
+          © {currentYear} Armonie di Erica Favaro. Tutti i diritti riservati.
           {' '}
           <a
             href="https://www.iubenda.com/privacy-policy/89680577"
