@@ -2,7 +2,9 @@ function Introduction() {
     return (
         <section className="mt-5" id="main-content">
             <div className="container">
-                <h1 className="text-center testo-main" data-aos="fade-up">Armonie di Erica salone di bellezza al passo con il tuo stile</h1>
+                <div className="h1 text-center testo-main" data-aos="fade-up">
+                    <h1 className="testo-main-nome">Armonie di Erica Favaro</h1> salone di bellezza al passo con il tuo stile
+                </div>
                 <h2 className="text-center text-main-content" data-aos="fade-up" data-aos-delay="100">Specialisti nelle schiariture naturali e cura del benessere delle nostre clienti, con uno stile moderno e personalizzato</h2>
 
                 <div className="features-section container mt-4 pb-0 pb-md-3">

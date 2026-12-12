@@ -55,6 +55,8 @@ async function prerender() {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 900 });
+    // La schermata di caricamento (#site-loader) deve restare nello snapshot statico
+    await page.evaluateOnNewDocument(() => { window.__PRERENDER__ = true; });
     await page.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle0', timeout: 30000 });
 
     // Aspetta che la galleria abbia caricato le immagini reali (non lo skeleton)

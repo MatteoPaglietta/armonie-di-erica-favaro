@@ -7,6 +7,7 @@ import NotFound from './pages/NotFound';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import AOS from 'aos';
+import { hideSiteLoader } from './utils/siteLoader';
 
 function App() {
   const { pathname } = useLocation();
@@ -14,6 +15,11 @@ function App() {
   useEffect(() => {
     window.history.scrollRestoration = 'manual';
   }, []);
+
+  // Il video (e quindi l'attesa) c'è solo in home: nelle altre pagine niente schermata
+  useEffect(() => {
+    if (pathname !== '/') hideSiteLoader();
+  }, [pathname]);
 
   useEffect(() => {
     AOS.init({

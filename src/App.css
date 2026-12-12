@@ -270,6 +270,50 @@ h1 .headingtext {
     width: 100%;
 }
 
+/* Link del footer: stessa animazione di .nav-link-light (sfondo scuro) */
+.footer-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    color: var(--bs-light);
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.65);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+    width: 100%;
+}
+
+@media (min-width: 991.98px) {
+    .footer-link::after {
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.836);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .footer-link:hover::after {
+        transform: scaleX(1);
+    }
+}
+
 
 .custom-toggler {
     border: none;
@@ -494,6 +538,14 @@ section {
 .testo-main {
     font-size: 2.5rem;
     font-weight: 500;
+    margin: 0;
+}
+
+/* H1 semantico dentro .testo-main: eredita lo stile e resta in linea col resto della frase */
+.testo-main-nome {
+    display: inline;
+    font: inherit;
+    color: inherit;
     margin: 0;
 }
 

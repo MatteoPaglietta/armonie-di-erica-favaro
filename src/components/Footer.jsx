@@ -15,7 +15,7 @@ const Footer = () => {
         <div className="row text-center text-lg-start gy-4">
 
           <div className="col-12 col-lg-3" data-aos="fade-up">
-            <h3 className="h5 fw-bold mb-3">Armonie di Erica</h3>
+            <h3 className="h5 fw-bold mb-3">Armonie di Erica Favaro</h3>
             <p className="small mb-3">Dove il benessere incontra l’armonia... e i tuoi capelli prendono vita</p>
             <div className="d-flex justify-content-center justify-content-lg-start gap-3">
               <a href="https://wa.me/3925372152" target="_blank" rel="noopener noreferrer" className="text-light fs-5" title="Contattaci su Whatsapp">
@@ -40,7 +40,7 @@ const Footer = () => {
                 <a
                   href="#home"
                   title="Vai alla home"
-                  className="text-decoration-none text-light"
+                  className="text-decoration-none footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToTop();
@@ -53,7 +53,7 @@ const Footer = () => {
                 <a
                   href="#pacchetti"
                   title="Vai ai pacchetti"
-                  className="text-decoration-none text-light"
+                  className="text-decoration-none footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToId('pacchetti');
@@ -62,12 +62,12 @@ const Footer = () => {
                   Pacchetti
                 </a>
               </li>
-              {/* <li className="mb-2"><a href="/#prodotti" className="text-decoration-none text-light">Prodotti</a></li> */}
+              {/* <li className="mb-2"><a href="/#prodotti" className="text-decoration-none footer-link">Prodotti</a></li> */}
               <li className="mb-2">
                 <a
                   href="#galleria"
                   title="Vai alla galleria"
-                  className="text-decoration-none text-light"
+                  className="text-decoration-none footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToId('galleria');
@@ -76,11 +76,24 @@ const Footer = () => {
                   Galleria
                 </a>
               </li>
+              <li className="mb-2">
+                <a
+                  href="#recensioni"
+                  title="Vai alle recensioni"
+                  className="text-decoration-none footer-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId('recensioni');
+                  }}
+                >
+                  Dicono di noi
+                </a>
+              </li>
               <li>
                 <a
                   href="#prenotazioni"
                   title="Vai alle prenotazioni"
-                  className="text-decoration-none text-light"
+                  className="text-decoration-none footer-link"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToId('prenotazioni');
@@ -122,7 +135,7 @@ const Footer = () => {
         <hr className="border-top border-light my-4" />
 
         <div className="text-center small">
-          © {currentYear} Armonie di Erica. Tutti i diritti riservati.
+          © {currentYear} Armonie di Erica Favaro. Tutti i diritti riservati.
           {' '}
           <a
             href="https://www.iubenda.com/privacy-policy/89680577"

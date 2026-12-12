@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="Armonie" />
+  <meta name="apple-mobile-web-app-title" content="Armonie di Erica Favaro" />
+  <meta name="application-name" content="Armonie di Erica Favaro" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="description"
     content="Parrucchiera a Piscina (TO): taglio donna e uomo, colorazione, schiariture naturali e trattamenti per capelli. Prenota il tuo appuntamento da Armonie di Erica Favaro.">
@@ -16,6 +17,7 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Armonie di Erica Favaro">
   <meta property="og:url" content="https://www.armonie-di-erica-favaro.it/">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Armonie di Erica Favaro – Parrucchiera a Piscina (TO)">
@@ -34,8 +36,12 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://www.armonie-di-erica-favaro.it/#website",
   "name": "Armonie di Erica Favaro",
-  "url": "https://www.armonie-di-erica-favaro.it/"
+  "alternateName": ["Armonie di Erica", "Armonie Erica Favaro"],
+  "url": "https://www.armonie-di-erica-favaro.it/",
+  "inLanguage": "it-IT",
+  "publisher": { "@id": "https://www.armonie-di-erica-favaro.it/#salon" }
 }
 </script>
 
@@ -43,6 +49,7 @@
 {
   "@context": "https://schema.org",
   "@type": "HairSalon",
+  "@id": "https://www.armonie-di-erica-favaro.it/#salon",
   "name": "Armonie di Erica Favaro",
   "image": "https://www.armonie-di-erica-favaro.it/img/immagine-sezione-prenotazione.jpg",
   "logo": "https://www.armonie-di-erica-favaro.it/img/logo.png",
@@ -103,9 +110,123 @@
   <link rel="canonical" href="https://www.armonie-di-erica-favaro.it/">
 
   <meta name="robots" content="index, follow">
+
+  <!-- Schermata di caricamento: stile inline così appare prima del bundle JS -->
+  <link rel="preload" href="/fonts/buenard-v22-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Buenard";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("/fonts/buenard-v22-latin-700.woff2") format("woff2");
+    }
+
+    html.site-loading {
+      overflow: hidden;
+    }
+
+    #site-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      /* Stessa sfumatura rosa del bottone "Prenota ora" (.btn-hero) */
+      background-color: #ff93bc;
+      background-image: linear-gradient(160deg, #ff93bc, #eea7c1);
+      color: #830932;
+      /* Chiusura a "sipario": parte dopo che il nome è svanito */
+      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.35s, visibility 0s linear 1.25s;
+      /* Sicurezza: si nasconde da sola anche se il JavaScript non parte */
+      animation: site-loader-failsafe 0.9s cubic-bezier(0.76, 0, 0.24, 1) 12s forwards;
+    }
+
+    #site-loader.is-hidden {
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Contenitore esterno: animazione di chiusura del nome */
+    .site-loader-inner {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    /* Contenitore interno: "respiro" durante l'attesa */
+    .site-loader-breathe {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      animation: site-loader-breathe 2.4s ease-in-out infinite;
+    }
+
+    /* Chiusura del nome: si allarga leggermente e svanisce */
+    #site-loader.is-hidden .site-loader-inner {
+      opacity: 0;
+      transform: scale(1.06) translateY(-8px);
+    }
+
+    #site-loader.is-hidden .site-loader-breathe {
+      animation: none;
+    }
+
+    .site-loader-name {
+      font-family: "Buenard", serif;
+      font-weight: 700;
+      font-size: clamp(2.75rem, 11vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.12em;
+      padding-left: 0.12em; /* compensa la spaziatura dopo l'ultima lettera */
+    }
+
+    .site-loader-sub {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(0.8rem, 2.6vw, 1.05rem);
+      letter-spacing: 0.35em;
+      padding-left: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    @keyframes site-loader-breathe {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes site-loader-failsafe {
+      to { transform: translateY(-100%); visibility: hidden; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-loader-breathe { animation: none; }
+      #site-loader {
+        transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+        animation: none;
+      }
+      #site-loader.is-hidden {
+        transform: none;
+        opacity: 0;
+      }
+      #site-loader.is-hidden .site-loader-inner { transform: none; }
+    }
+  </style>
+  <noscript><style>#site-loader { display: none; }</style></noscript>
 </head>
 
 <body>
+  <div id="site-loader" aria-hidden="true">
+    <div class="site-loader-inner">
+      <div class="site-loader-breathe">
+        <span class="site-loader-name">ARMONIE</span>
+        <span class="site-loader-sub">di Erica Favaro</span>
+      </div>
+    </div>
+  </div>
   <div id="root" translate="no"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

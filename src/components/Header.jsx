@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import Skeleton from './Skeleton';
+import { hideSiteLoader } from '../utils/siteLoader';
 
-const isDesktopQuery = '(min-width: 992px)';
+// Deve coincidere con il breakpoint CSS di .video-lg/.video-sm in App.css
+const isDesktopQuery = '(min-width: 768px)';
 
 const Header = () => {
   const [isDesktop, setIsDesktop] = useState(
@@ -19,6 +21,11 @@ const Header = () => {
     return () => mql.removeEventListener('change', handleChange);
   }, []);
 
+  const handleVideoLoaded = () => {
+    setVideoLoaded(true);
+    hideSiteLoader();
+  };
+
   return (
     <header className="header" id="home">
       {!videoLoaded && (
@@ -32,9 +39,9 @@ const Header = () => {
           muted
           loop
           playsInline
-          onLoadedData={() => setVideoLoaded(true)}
+          onLoadedData={handleVideoLoaded}
         >
-          <source src="/img/IMG_1830.mp4" type="video/mp4" />
+          <source src="/img/IMG_1830.mp4" type="video/mp4" onError={hideSiteLoader} />
           Il tuo browser non supporta il video.
         </video>
       ) : (
@@ -45,9 +52,9 @@ const Header = () => {
           muted
           loop
           playsInline
-          onLoadedData={() => setVideoLoaded(true)}
+          onLoadedData={handleVideoLoaded}
         >
-          <source src="/img/video-header-mobile.mp4" type="video/mp4" />
+          <source src="/img/video-header-mobile.mp4" type="video/mp4" onError={hideSiteLoader} />
           Il tuo browser non supporta il video.
         </video>
       )}
